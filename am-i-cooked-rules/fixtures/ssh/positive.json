@@ -1,0 +1,14 @@
+{
+  "fixture_id": "ssh-positive-001",
+  "description": "Active SSH service permits direct root login and password authentication.",
+  "evidence": {
+    "ssh.permitrootlogin": "yes",
+    "ssh.passwordauthentication": "yes",
+    "service.openssh.active": true
+  },
+  "expected": {
+    "result": "FAIL",
+    "confidence": "C3",
+    "priority": "high"
+  }
+}

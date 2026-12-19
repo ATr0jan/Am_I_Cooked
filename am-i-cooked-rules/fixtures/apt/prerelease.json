@@ -1,0 +1,15 @@
+{
+  "fixture_id": "apt-prerelease",
+  "evidence": {
+    "host.platform": "linux",
+    "host.distribution.id": "debian",
+    "host.distribution.version": "13",
+    "apt.origin": "debian-trixie",
+    "apt.version": "3.0.4~rc1"
+  },
+  "expected": {
+    "result": "FAIL",
+    "confidence": "C3",
+    "priority": "high"
+  }
+}

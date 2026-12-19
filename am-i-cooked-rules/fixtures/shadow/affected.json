@@ -1,0 +1,16 @@
+{
+  "fixture_id": "shadow-affected",
+  "evidence": {
+    "host.platform": "linux",
+    "host.distribution.id": "debian",
+    "host.distribution.version": "13",
+    "shadow.origin": "debian-trixie",
+    "shadow.version": "1:4.17.5-0",
+    "accountsservice.package_status": "installed"
+  },
+  "expected": {
+    "result": "FAIL",
+    "confidence": "C3",
+    "priority": "high"
+  }
+}

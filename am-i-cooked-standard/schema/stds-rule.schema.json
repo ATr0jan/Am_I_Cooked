@@ -1,0 +1,213 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://am-i-cooked.example/spec/0.1.0/schema/stds-rule.schema.json",
+  "title": "STDS v0.1 Rule",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "id",
+    "revision",
+    "metadata",
+    "references",
+    "applicability",
+    "prerequisites",
+    "execution",
+    "assertions",
+    "evidence",
+    "classification",
+    "limitations",
+    "remediation",
+    "validation",
+    "lifecycle"
+  ],
+  "properties": {
+    "schema_version": { "const": "0.1.0" },
+    "id": {
+      "type": "string",
+      "pattern": "^[A-Z][A-Z0-9]*(?:-[A-Z0-9]+)+$",
+      "minLength": 3,
+      "maxLength": 128
+    },
+    "revision": { "type": "integer", "minimum": 1 },
+    "metadata": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "description", "category", "authors", "license", "maturity"],
+      "properties": {
+        "name": { "type": "string", "minLength": 1, "maxLength": 200 },
+        "description": { "type": "string", "minLength": 1, "maxLength": 4000 },
+        "category": { "enum": ["inventory", "configuration", "dependency", "network", "hardening", "compliance", "validation"] },
+        "authors": { "type": "array", "items": { "type": "string", "minLength": 1 }, "minItems": 1, "uniqueItems": true },
+        "license": { "type": "string", "minLength": 1 },
+        "maturity": { "enum": ["draft", "experimental", "reviewed", "stable"] }
+      }
+    },
+    "references": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["url"],
+        "properties": {
+          "url": { "type": "string", "format": "uri" },
+          "title": { "type": "string", "minLength": 1 },
+          "published": { "type": "string", "format": "date" },
+          "identifiers": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^(CVE-[0-9]{4}-[0-9]{4,}|GHSA-[a-z0-9-]+)$"
+            },
+            "uniqueItems": true
+          }
+        }
+      }
+    },
+    "applicability": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["platforms"],
+      "properties": {
+        "platforms": { "type": "array", "items": { "type": "string", "minLength": 1 }, "minItems": 1, "uniqueItems": true },
+        "products": { "type": "array", "items": { "type": "string", "minLength": 1 }, "uniqueItems": true },
+        "version_constraints": { "type": "array", "items": { "type": "string", "minLength": 1 }, "uniqueItems": true },
+        "required_capabilities": { "type": "array", "items": { "type": "string", "pattern": "^[a-z][a-z0-9_.-]*$" }, "uniqueItems": true }
+      }
+    },
+    "prerequisites": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["access"],
+      "properties": {
+        "access": { "enum": ["local", "authenticated_local", "authenticated_remote", "unauthenticated_remote"] },
+        "privileges": { "type": "array", "items": { "type": "string", "minLength": 1 }, "uniqueItems": true },
+        "services": { "type": "array", "items": { "type": "string", "minLength": 1 }, "uniqueItems": true },
+        "conditions": { "type": "array", "items": { "type": "string", "minLength": 1 }, "uniqueItems": true }
+      }
+    },
+    "execution": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["collectors", "mode", "safety", "timeout_seconds", "resource_budget"],
+      "properties": {
+        "collectors": { "type": "array", "items": { "type": "string", "pattern": "^[a-z][a-z0-9_.-]*@[0-9]+\\.[0-9]+$" }, "minItems": 1, "uniqueItems": true },
+        "mode": { "enum": ["local", "authenticated_local", "authenticated_remote", "unauthenticated_remote", "lab_only"] },
+        "safety": { "const": "read_only" },
+        "timeout_seconds": { "type": "integer", "minimum": 1, "maximum": 3600 },
+        "resource_budget": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["max_bytes", "max_facts"],
+          "properties": {
+            "max_bytes": { "type": "integer", "minimum": 1 },
+            "max_facts": { "type": "integer", "minimum": 1 }
+          }
+        }
+      }
+    },
+    "assertions": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["condition", "checks", "required_checks"],
+      "properties": {
+        "condition": { "enum": ["all", "any"] },
+        "checks": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["id", "collector", "fact", "operator"],
+            "properties": {
+              "id": { "type": "string", "pattern": "^[a-z][a-z0-9_]*$" },
+              "collector": { "type": "string", "pattern": "^[a-z][a-z0-9_.-]*@[0-9]+\\.[0-9]+$" },
+              "fact": { "type": "string", "pattern": "^[a-z][a-z0-9_.-]*$" },
+              "operator": { "enum": ["equals", "not_equals", "exists", "not_exists", "in", "not_in", "version_less_than", "version_less_than_or_equal", "version_greater_than", "version_greater_than_or_equal", "matches_bounded"] },
+              "expected": {}
+            }
+          }
+        },
+        "required_checks": { "type": "array", "items": { "type": "string", "pattern": "^[a-z][a-z0-9_]*$" }, "minItems": 1, "uniqueItems": true }
+      }
+    },
+    "evidence": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["required_facts", "missing_evidence"],
+      "properties": {
+        "required_facts": { "type": "array", "items": { "type": "string", "pattern": "^[a-z][a-z0-9_.-]*$" }, "minItems": 1, "uniqueItems": true },
+        "freshness_seconds": { "type": "integer", "minimum": 1 },
+        "missing_evidence": { "enum": ["inconclusive", "skipped"] },
+        "redaction": { "enum": ["none", "standard", "strict"] }
+      }
+    },
+    "supplemental_evidence": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "collector", "purpose", "sensitivity", "affects_result"],
+        "properties": {
+          "id": { "type": "string", "pattern": "^[a-z][a-z0-9_]*$" },
+          "collector": { "type": "string", "pattern": "^[a-z][a-z0-9_.-]*@[0-9]+\\.[0-9]+$" },
+          "purpose": { "enum": ["explain_configuration_source", "show_network_exposure", "explain_authentication_prerequisites"] },
+          "sensitivity": { "enum": ["standard", "sensitive"] },
+          "affects_result": { "const": false }
+        }
+      },
+      "uniqueItems": true
+    },
+    "classification": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["type", "severity", "severity_source", "maximum_confidence"],
+      "properties": {
+        "type": { "enum": ["inventory_observation", "insecure_configuration", "vulnerable_dependency", "exposure", "verified_exploitable"] },
+        "severity": { "enum": ["critical", "high", "medium", "low", "informational"] },
+        "severity_source": { "enum": ["vendor", "project_policy", "rule_author", "not_applicable"] },
+        "maximum_confidence": { "enum": ["C0", "C1", "C2", "C3", "C4", "C5"] }
+      }
+    },
+    "limitations": { "type": "array", "items": { "type": "string", "minLength": 1 }, "minItems": 1 },
+    "remediation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["description", "retest"],
+      "properties": {
+        "description": { "type": "string", "minLength": 1 },
+        "retest": { "type": "string", "minLength": 1 },
+        "references": { "type": "array", "items": { "type": "string", "format": "uri" }, "uniqueItems": true }
+      }
+    },
+    "validation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["fixtures"],
+      "properties": {
+        "fixtures": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["positive", "negative", "inconclusive"],
+          "properties": {
+            "positive": { "type": "string", "minLength": 1 },
+            "negative": { "type": "string", "minLength": 1 },
+            "inconclusive": { "type": "string", "minLength": 1 },
+            "regression": { "type": "string", "minLength": 1 }
+          }
+        }
+      }
+    },
+    "lifecycle": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["status"],
+      "properties": {
+        "status": { "enum": ["active", "deprecated", "revoked"] },
+        "replacement": { "type": "string", "pattern": "^[A-Z][A-Z0-9]*(?:-[A-Z0-9]+)+$" },
+        "deprecated_reason": { "type": "string", "minLength": 1 }
+      }
+    }
+  }
+}

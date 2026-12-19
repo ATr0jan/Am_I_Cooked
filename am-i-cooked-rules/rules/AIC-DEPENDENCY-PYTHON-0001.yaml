@@ -1,0 +1,88 @@
+schema_version: '0.1.0'
+id: AIC-DEPENDENCY-PYTHON-0001
+revision: 1
+metadata:
+  name: Python cryptography affected by CVE-2026-69249
+  description: Detects an affected upstream cryptography package version when vendor patch provenance does not establish a backport fix.
+  category: dependency
+  authors:
+    - Am I Cooked? maintainers
+  license: Apache-2.0
+  maturity: draft
+references:
+  - url: https://github.com/advisories/GHSA-jwv3-5hgf-82ww
+    title: GitHub Advisory for CVE-2026-69249
+    identifiers:
+      - CVE-2026-69249
+      - GHSA-jwv3-5hgf-82ww
+applicability:
+  platforms:
+    - linux
+  products:
+    - python-cryptography
+  required_capabilities:
+    - python.package_inventory
+prerequisites:
+  access: local
+  privileges:
+    - read_python_package_inventory
+execution:
+  collectors:
+    - python_package_inventory@1.0
+  mode: local
+  safety: read_only
+  timeout_seconds: 30
+  resource_budget:
+    max_bytes: 1048576
+    max_facts: 500
+assertions:
+  condition: all
+  checks:
+    - id: affected_lower_bound
+      collector: python_package_inventory@1.0
+      fact: python.package.cryptography.version
+      operator: version_greater_than_or_equal
+      expected: '42.0.0'
+    - id: affected_upper_bound
+      collector: python_package_inventory@1.0
+      fact: python.package.cryptography.version
+      operator: version_less_than
+      expected: '49.0.0'
+  required_checks:
+    - affected_lower_bound
+    - affected_upper_bound
+evidence:
+  required_facts:
+    - python.package.cryptography.version
+    - python.package.cryptography.source
+    - python.package.vendor_patch_status
+  freshness_seconds: 86400
+  missing_evidence: inconclusive
+  redaction: standard
+supplemental_evidence:
+  - id: python_environment
+    collector: python_environment@1.0
+    purpose: explain_authentication_prerequisites
+    sensitivity: standard
+    affects_result: false
+classification:
+  type: vulnerable_dependency
+  severity: high
+  severity_source: vendor
+  maximum_confidence: C3
+limitations:
+  - Does not prove that the vulnerable certificate-chain condition is exercised.
+  - An operating-system package may contain a vendor backport that is not represented by the upstream version.
+  - Does not establish exploitability or compromise.
+remediation:
+  description: Upgrade cryptography to 49.0.0 or later, or apply the vendor security update that documents the fix.
+  retest: Recollect the package version, source and vendor patch status, then confirm that the affected range or unresolved provenance no longer applies.
+  references:
+    - https://github.com/advisories/GHSA-jwv3-5hgf-82ww
+validation:
+  fixtures:
+    positive: fixtures/cryptography/positive.json
+    negative: fixtures/cryptography/negative.json
+    inconclusive: fixtures/cryptography/inconclusive.json
+lifecycle:
+  status: active

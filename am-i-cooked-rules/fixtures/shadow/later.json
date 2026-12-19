@@ -1,0 +1,15 @@
+{
+  "fixture_id": "shadow-later",
+  "evidence": {
+    "host.platform": "linux",
+    "host.distribution.id": "debian",
+    "host.distribution.version": "13",
+    "shadow.origin": "debian-trixie",
+    "shadow.version": "1:4.17.5-0+deb13u2"
+  },
+  "expected": {
+    "result": "PASS",
+    "confidence": "C3",
+    "priority": "informational"
+  }
+}

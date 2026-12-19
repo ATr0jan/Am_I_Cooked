@@ -1,0 +1,15 @@
+{
+  "fixture_id": "firefox-esr-mozilla-affected",
+  "evidence": {
+    "host.platform": "linux",
+    "host.distribution.id": "debian",
+    "host.distribution.version": "13",
+    "firefox-esr.origin": "mozilla-apt",
+    "firefox-esr.version": "153.8.0esr~build1"
+  },
+  "expected": {
+    "result": "FAIL",
+    "confidence": "C3",
+    "priority": "high"
+  }
+}

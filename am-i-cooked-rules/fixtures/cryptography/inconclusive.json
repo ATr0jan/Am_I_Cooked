@@ -1,0 +1,14 @@
+{
+  "fixture_id": "cryptography-inconclusive-001",
+  "description": "The affected upstream version is installed from an OS package but vendor patch status is unknown.",
+  "evidence": {
+    "python.package.cryptography.version": "48.0.0",
+    "python.package.cryptography.source": "debian",
+    "python.package.vendor_patch_status": "unknown"
+  },
+  "expected": {
+    "result": "INCONCLUSIVE",
+    "confidence": "C0",
+    "priority": "investigation"
+  }
+}

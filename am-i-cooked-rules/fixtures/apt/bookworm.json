@@ -1,0 +1,15 @@
+{
+  "fixture_id": "apt-bookworm",
+  "evidence": {
+    "host.platform": "linux",
+    "host.distribution.id": "debian",
+    "host.distribution.version": "12",
+    "apt.origin": "unknown",
+    "apt.version": "2.6.1"
+  },
+  "expected": {
+    "result": "NOT_APPLICABLE",
+    "confidence": "C0",
+    "priority": "informational"
+  }
+}

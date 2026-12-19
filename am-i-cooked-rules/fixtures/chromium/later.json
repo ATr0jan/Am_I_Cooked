@@ -1,0 +1,15 @@
+{
+  "fixture_id": "chromium-later",
+  "evidence": {
+    "host.platform": "linux",
+    "host.distribution.id": "debian",
+    "host.distribution.version": "13",
+    "chromium.origin": "debian-trixie",
+    "chromium.version": "156.0.8078.149-1~deb13u1"
+  },
+  "expected": {
+    "result": "PASS",
+    "confidence": "C3",
+    "priority": "informational"
+  }
+}

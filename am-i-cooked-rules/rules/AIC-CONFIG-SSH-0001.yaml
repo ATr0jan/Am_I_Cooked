@@ -1,0 +1,100 @@
+schema_version: '0.1.0'
+id: AIC-CONFIG-SSH-0001
+revision: 1
+metadata:
+  name: Direct root SSH password authentication permitted
+  description: Detects an effective SSH server configuration that permits direct root login and password authentication.
+  category: configuration
+  authors:
+    - Am I Cooked? maintainers
+  license: Apache-2.0
+  maturity: draft
+references:
+  - url: https://man.openbsd.org/sshd_config
+    title: OpenSSH sshd_config manual
+applicability:
+  platforms:
+    - linux
+  products:
+    - openssh-server
+  required_capabilities:
+    - ssh.effective_configuration
+    - service.status
+prerequisites:
+  access: authenticated_local
+  privileges:
+    - read_effective_ssh_configuration
+    - read_service_status
+execution:
+  collectors:
+    - ssh_effective_config@1.0
+    - service_status@1.0
+  mode: authenticated_local
+  safety: read_only
+  timeout_seconds: 10
+  resource_budget:
+    max_bytes: 1048576
+    max_facts: 100
+assertions:
+  condition: all
+  checks:
+    - id: root_login
+      collector: ssh_effective_config@1.0
+      fact: ssh.permitrootlogin
+      operator: equals
+      expected: 'yes'
+    - id: password_auth
+      collector: ssh_effective_config@1.0
+      fact: ssh.passwordauthentication
+      operator: equals
+      expected: 'yes'
+  required_checks:
+    - root_login
+    - password_auth
+evidence:
+  required_facts:
+    - ssh.permitrootlogin
+    - ssh.passwordauthentication
+    - service.openssh.active
+  freshness_seconds: 300
+  missing_evidence: inconclusive
+  redaction: standard
+supplemental_evidence:
+  - id: ssh_config_trace
+    collector: ssh_effective_config_trace@1.0
+    purpose: explain_configuration_source
+    sensitivity: standard
+    affects_result: false
+  - id: ssh_listening_sockets
+    collector: ssh_listening_sockets@1.0
+    purpose: show_network_exposure
+    sensitivity: standard
+    affects_result: false
+  - id: root_account_state
+    collector: local_account_state@1.0
+    purpose: explain_authentication_prerequisites
+    sensitivity: sensitive
+    affects_result: false
+classification:
+  type: insecure_configuration
+  severity: high
+  severity_source: project_policy
+  maximum_confidence: C3
+limitations:
+  - Does not prove that the root account exists or is usable.
+  - Does not prove that SSH is reachable from a specific network.
+  - Does not test authentication.
+  - Does not establish compromise or exploitability.
+  - Effective settings may vary by connection context and Match rules.
+remediation:
+  description: Review the approved SSH access policy. Disable direct root password login and password authentication when that policy does not explicitly require them.
+  retest: Recollect the effective SSH configuration and service status, then confirm that the insecure condition no longer evaluates true.
+  references:
+    - https://man.openbsd.org/sshd_config
+validation:
+  fixtures:
+    positive: fixtures/ssh/positive.json
+    negative: fixtures/ssh/negative.json
+    inconclusive: fixtures/ssh/inconclusive.json
+lifecycle:
+  status: active

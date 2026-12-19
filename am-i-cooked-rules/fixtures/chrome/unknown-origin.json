@@ -1,0 +1,12 @@
+{
+  "fixture_id": "chrome-unknown-origin",
+  "evidence": {
+    "chrome.status": "unknown",
+    "chrome.version": "157.0.8103.49"
+  },
+  "expected": {
+    "result": "INCONCLUSIVE",
+    "confidence": "C0",
+    "priority": "investigation"
+  }
+}

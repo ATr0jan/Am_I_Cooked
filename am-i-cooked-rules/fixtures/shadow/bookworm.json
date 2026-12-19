@@ -1,0 +1,15 @@
+{
+  "fixture_id": "shadow-bookworm",
+  "evidence": {
+    "host.platform": "linux",
+    "host.distribution.id": "debian",
+    "host.distribution.version": "12",
+    "shadow.origin": "debian-trixie",
+    "shadow.version": "1:4.13"
+  },
+  "expected": {
+    "result": "NOT_APPLICABLE",
+    "confidence": "C0",
+    "priority": "informational"
+  }
+}

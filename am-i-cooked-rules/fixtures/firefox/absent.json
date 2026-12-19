@@ -1,0 +1,11 @@
+{
+  "fixture_id": "firefox-absent",
+  "evidence": {
+    "firefox.status": "absent"
+  },
+  "expected": {
+    "result": "NOT_APPLICABLE",
+    "confidence": "C0",
+    "priority": "informational"
+  }
+}

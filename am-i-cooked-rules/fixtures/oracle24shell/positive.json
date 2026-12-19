@@ -1,0 +1,14 @@
+{
+  "fixture_id": "oracle24shell-positive-001",
+  "description": "Vendor-aware metadata identifies an affected Oracle 19c installation.",
+  "evidence": {
+    "oracle.database.version": "19.32",
+    "oracle.database.patch_status": "unpatched",
+    "oracle.cve.2026_127507.affected": true
+  },
+  "expected": {
+    "result": "FAIL",
+    "confidence": "C3",
+    "priority": "urgent"
+  }
+}

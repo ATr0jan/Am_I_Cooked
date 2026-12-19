@@ -1,0 +1,15 @@
+{
+  "fixture_id": "shadow-unknown-origin",
+  "evidence": {
+    "host.platform": "linux",
+    "host.distribution.id": "debian",
+    "host.distribution.version": "13",
+    "shadow.origin": "unknown",
+    "shadow.version": "1:4.17.5-0"
+  },
+  "expected": {
+    "result": "INCONCLUSIVE",
+    "confidence": "C0",
+    "priority": "investigation"
+  }
+}

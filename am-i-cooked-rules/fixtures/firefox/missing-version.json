@@ -1,0 +1,11 @@
+{
+  "fixture_id": "firefox-missing-version",
+  "evidence": {
+    "firefox.status": "vendor"
+  },
+  "expected": {
+    "result": "INCONCLUSIVE",
+    "confidence": "C0",
+    "priority": "investigation"
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "fixture_id": "chromium-missing-version",
+  "evidence": {
+    "host.platform": "linux",
+    "host.distribution.id": "debian",
+    "host.distribution.version": "13",
+    "chromium.origin": "debian-trixie"
+  },
+  "expected": {
+    "result": "INCONCLUSIVE",
+    "confidence": "C0",
+    "priority": "investigation"
+  }
+}

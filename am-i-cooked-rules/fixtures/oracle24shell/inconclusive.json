@@ -1,0 +1,14 @@
+{
+  "fixture_id": "oracle24shell-inconclusive-001",
+  "description": "Oracle version is in an affected range but patch provenance is unknown.",
+  "evidence": {
+    "oracle.database.version": "23.26.3",
+    "oracle.database.patch_status": "unknown",
+    "oracle.cve.2026_127507.affected": true
+  },
+  "expected": {
+    "result": "INCONCLUSIVE",
+    "confidence": "C0",
+    "priority": "investigation"
+  }
+}

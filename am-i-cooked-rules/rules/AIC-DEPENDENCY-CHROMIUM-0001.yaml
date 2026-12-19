@@ -1,0 +1,48 @@
+schema_version: '0.1.0'
+id: AIC-DEPENDENCY-CHROMIUM-0001
+revision: 1
+metadata:
+  name: Debian 13 chromium security update missing
+  description: Check the installed chromium source version for CVE-2026-125350 against Debian DSA-6653-1.
+  category: dependency
+  authors: ['Am I Cooked? maintainers']
+  license: Apache-2.0
+  maturity: draft
+references:
+  - url: https://security-tracker.debian.org/tracker/CVE-2026-125350
+    identifiers: [CVE-2026-125350]
+applicability:
+  platforms: [linux]
+  products: [debian-13-chromium]
+prerequisites: {access: local}
+execution:
+  mode: local
+  safety: read_only
+  collectors: [debian_chromium_inventory@1.0]
+  timeout_seconds: 30
+  resource_budget: {max_bytes: 1048576, max_facts: 20}
+assertions:
+  condition: all
+  checks:
+    - id: missing_fix
+      collector: debian_chromium_inventory@1.0
+      fact: chromium.version
+      operator: version_less_than
+      expected: '156.0.8078.108-1~deb13u1'
+  required_checks: [missing_fix]
+evidence:
+  required_facts: [host.platform, host.distribution.id, host.distribution.version, chromium.version, chromium.origin]
+  missing_evidence: inconclusive
+  freshness_seconds: 300
+classification: {type: vulnerable_dependency, severity: high, severity_source: project_policy, maximum_confidence: C3}
+limitations:
+  - Origin is inferred from trusted trixie archive records matching the installed binary version.
+remediation:
+  description: Update chromium from the Debian trixie repositories to a build from chromium source version 156.0.8078.108-1~deb13u1 or later.
+  retest: Rerun the CHROMIUM scan and check its source version and package origin.
+validation:
+  fixtures:
+    positive: fixtures/chromium/affected.json
+    negative: fixtures/chromium/fixed.json
+    inconclusive: fixtures/chromium/unknown-origin.json
+lifecycle: {status: active}

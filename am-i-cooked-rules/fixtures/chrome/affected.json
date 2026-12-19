@@ -1,0 +1,12 @@
+{
+  "fixture_id": "chrome-affected",
+  "evidence": {
+    "chrome.status": "vendor",
+    "chrome.version": "157.0.8103.49"
+  },
+  "expected": {
+    "result": "FAIL",
+    "confidence": "C3",
+    "priority": "high"
+  }
+}

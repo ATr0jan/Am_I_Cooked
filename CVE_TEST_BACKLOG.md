@@ -1,0 +1,17 @@
+# AIC rule candidates, 17 December 2026
+
+Selection window: 17 September–17 December 2026 inclusive. Dates below are public vendor advisory or security-release dates. Order reflects usefulness for the Linux-first rule pack. Installed-base measurements for AIC users are unavailable, so the audience estimates are qualitative.
+
+| Order | Product and CVE | Advisory date | Rule scope and evidence |
+|---|---|---|---|
+| 1 | APT, CVE-2026-109518 | Nov 4 | Debian package updates over HTTP can be affected by a package-verification flaw. Match Debian 13, package origin and installed APT version against Debian’s fixed version **3.0.4**. Record configured HTTP repositories as optional exposure context. [Debian DSA-6607-1](https://lists.debian.org/debian-security-announce/2026/msg00526.html) |
+| 2 | Chrome Desktop, CVE-2026-125350 | Nov 9 | Google reported exploitation of an XML memory-safety bug in the wild. Identify Google Chrome Stable and the full installed build. The Linux security release was **157.0.8103.50**. A Chromium package from Debian needs its own vendor mapping. [Chrome release](https://chromereleases.googleblog.com/2026/11/stable-channel-update-for-desktop_018223192.html) |
+| 3 | shadow, CVE-2026-150246 | Dec 15 | Debian account-management utilities can allow local privilege escalation in combination with a privileged service such as AccountsService. Resolve installed binary packages to source package shadow and compare against **1:4.17.5-0+deb13u1** on trixie. Record service presence separately. [Debian DSA-6714-1](https://lists.debian.org/debian-security-announce/2026/msg00637.html) |
+| 4 | urllib3, CVE-2026-141414 | Dec 15 | Streaming an untrusted chunked response can exhaust client memory. Identify the installed copy in each Python environment. Upstream lists **>=1.10.3,<2.8.1**. Keep system-package backports and virtual-environment installations independently attributable. [Maintainer advisory](https://github.com/urllib3/urllib3/security/advisories/GHSA-3964-798m-7ccq) |
+| 5 | CPython tarfile, CVE-2026-114583 | Oct 26 | Relevant to applications extracting untrusted archives with the tar filter. Identify the interpreter that runs the application and its package source. Upstream fixes include **3.13.18** on the 3.13 branch. A Debian-packaged interpreter needs Debian patch evidence. [Python release](https://blog.python.org/2026/10/python-3152-31410-31318-31216-31118/) |
+| 6 | Firefox, CVE-2026-151049 | Dec 15 | Mozilla fixed a high-impact layout memory-safety issue in **Firefox 162.0.1**. Match the regular desktop release channel. An ESR installation needs a separate applicability decision and branch-specific evidence. [MFSA 2026-142](https://www.mozilla.org/en-US/security/advisories/mfsa2026-142/) |
+| 7 | nginx, CVE-2026-132779 | Nov 23 | Server-profile candidate. The affected TLS 1.3 path requires early data. Pair vendor patch status with the effective ssl_early_data setting for the relevant listener. Upstream fixed **1.30.8** and **1.31.10** on their respective branches. [nginx advisories](https://nginx.org/en/security_advisories.html) · [upstream release](https://github.com/nginx/nginx/releases/tag/release-1.31.10) |
+
+## Implementation status
+
+The pack includes Debian 13 APT and shadow checks, Chrome Stable and Firefox Release checks, and separate Chromium and Firefox ESR checks. The remaining candidates from this selection window are urllib3, CPython tarfile and nginx.

@@ -1,0 +1,11 @@
+/.aic-migration-backup/
+/am-i-cooked-user-rules/*
+!/am-i-cooked-user-rules/README.md
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+build/
+dist/
+output/
+.pytest_cache/

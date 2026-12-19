@@ -1,0 +1,14 @@
+{
+  "fixture_id": "ssh-inactive-service-001",
+  "description": "SSH configuration is insecure but the service is inactive.",
+  "evidence": {
+    "ssh.permitrootlogin": "yes",
+    "ssh.passwordauthentication": "yes",
+    "service.openssh.active": false
+  },
+  "expected": {
+    "result": "FAIL",
+    "confidence": "C3",
+    "priority": "normal"
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "fixture_id": "firefox-affected",
+  "evidence": {
+    "firefox.status": "vendor",
+    "firefox.version": "162.0"
+  },
+  "expected": {
+    "result": "FAIL",
+    "confidence": "C3",
+    "priority": "high"
+  }
+}

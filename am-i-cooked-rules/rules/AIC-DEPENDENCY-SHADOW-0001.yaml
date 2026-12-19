@@ -1,0 +1,49 @@
+schema_version: '0.1.0'
+id: AIC-DEPENDENCY-SHADOW-0001
+revision: 1
+metadata:
+  name: Debian 13 shadow account-management fix missing
+  description: Check the installed passwd package supplying usermod against Debian DSA-6714-1.
+  category: dependency
+  authors: ['Am I Cooked? maintainers']
+  license: Apache-2.0
+  maturity: draft
+references:
+  - url: https://security-tracker.debian.org/tracker/CVE-2026-150246
+    identifiers: [CVE-2026-150246]
+applicability:
+  platforms: [linux]
+  products: [debian-13-passwd]
+prerequisites: {access: local}
+execution:
+  mode: local
+  safety: read_only
+  collectors: [debian_shadow_inventory@1.0]
+  timeout_seconds: 30
+  resource_budget: {max_bytes: 1048576, max_facts: 20}
+assertions:
+  condition: all
+  checks:
+    - id: missing_fix
+      collector: debian_shadow_inventory@1.0
+      fact: shadow.version
+      operator: version_less_than
+      expected: '1:4.17.5-0+deb13u1'
+  required_checks: [missing_fix]
+evidence:
+  required_facts: [host.platform, host.distribution.id, host.distribution.version, shadow.version, shadow.origin]
+  missing_evidence: inconclusive
+  freshness_seconds: 300
+classification: {type: vulnerable_dependency, severity: high, severity_source: project_policy, maximum_confidence: C3}
+limitations:
+  - Origin is inferred from trusted trixie archive records matching the installed binary version.
+  - AccountsService package presence provides context. Confirming exposure requires evidence of a privileged caller forwarding user-controlled arguments.
+remediation:
+  description: Update passwd from the Debian trixie repositories to a build from shadow source version 1:4.17.5-0+deb13u1 or later.
+  retest: Rerun the SHADOW scan and check its source version and package origin.
+validation:
+  fixtures:
+    positive: fixtures/shadow/affected.json
+    negative: fixtures/shadow/fixed.json
+    inconclusive: fixtures/shadow/unknown-origin.json
+lifecycle: {status: active}

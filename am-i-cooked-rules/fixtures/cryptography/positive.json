@@ -1,0 +1,14 @@
+{
+  "fixture_id": "cryptography-positive-001",
+  "description": "PyPI cryptography 48.0.0 is in the affected upstream range.",
+  "evidence": {
+    "python.package.cryptography.version": "48.0.0",
+    "python.package.cryptography.source": "pypi",
+    "python.package.vendor_patch_status": "not_applicable"
+  },
+  "expected": {
+    "result": "FAIL",
+    "confidence": "C3",
+    "priority": "high"
+  }
+}

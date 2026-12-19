@@ -1,0 +1,15 @@
+{
+  "fixture_id": "firefox-esr-bookworm",
+  "evidence": {
+    "host.platform": "linux",
+    "host.distribution.id": "debian",
+    "host.distribution.version": "12",
+    "firefox-esr.origin": "debian-trixie",
+    "firefox-esr.version": "153.8.0esr-1~deb13u1"
+  },
+  "expected": {
+    "result": "NOT_APPLICABLE",
+    "confidence": "C0",
+    "priority": "informational"
+  }
+}

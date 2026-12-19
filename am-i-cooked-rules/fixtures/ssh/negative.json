@@ -1,0 +1,14 @@
+{
+  "fixture_id": "ssh-negative-001",
+  "description": "Active SSH service does not permit direct root login or password authentication.",
+  "evidence": {
+    "ssh.permitrootlogin": "no",
+    "ssh.passwordauthentication": "no",
+    "service.openssh.active": true
+  },
+  "expected": {
+    "result": "PASS",
+    "confidence": "C3",
+    "priority": "informational"
+  }
+}

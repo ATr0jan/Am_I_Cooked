@@ -1,0 +1,11 @@
+{
+  "fixture_id": "chrome-absent",
+  "evidence": {
+    "chrome.status": "absent"
+  },
+  "expected": {
+    "result": "NOT_APPLICABLE",
+    "confidence": "C0",
+    "priority": "informational"
+  }
+}

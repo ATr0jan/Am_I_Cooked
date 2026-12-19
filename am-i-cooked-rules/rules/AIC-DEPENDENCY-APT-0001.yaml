@@ -1,0 +1,50 @@
+schema_version: '0.1.0'
+id: AIC-DEPENDENCY-APT-0001
+revision: 1
+metadata:
+  name: Debian 13 APT package verification fix missing
+  description: Checks the installed Debian trixie APT package against DSA-6607-1.
+  category: dependency
+  authors: ['Am I Cooked? maintainers']
+  license: Apache-2.0
+  maturity: draft
+references:
+  - url: https://security-tracker.debian.org/tracker/CVE-2026-109518
+    identifiers: [CVE-2026-109518]
+applicability:
+  platforms: [linux]
+  products: [debian-13-apt]
+prerequisites:
+  access: local
+execution:
+  mode: local
+  safety: read_only
+  collectors: [debian_apt_inventory@1.0]
+  timeout_seconds: 30
+  resource_budget: {max_bytes: 1048576, max_facts: 20}
+assertions:
+  condition: all
+  checks:
+    - id: missing_fix
+      collector: debian_apt_inventory@1.0
+      fact: apt.version
+      operator: version_less_than
+      expected: '3.0.4'
+  required_checks: [missing_fix]
+evidence:
+  required_facts: [host.platform, host.distribution.id, host.distribution.version, apt.origin, apt.version]
+  missing_evidence: inconclusive
+  freshness_seconds: 300
+classification: {type: vulnerable_dependency, severity: high, severity_source: project_policy, maximum_confidence: C3}
+limitations:
+  - Origin is inferred from trusted trixie archive records for the exact installed version in the local APT cache.
+  - The result covers package patch status. HTTP repository use and download retry settings affect practical exposure.
+remediation:
+  description: Install the Debian trixie security update for apt, version 3.0.4 or later.
+  retest: Rerun the APT rule after updating the installed package.
+validation:
+  fixtures:
+    positive: fixtures/apt/affected.json
+    negative: fixtures/apt/fixed.json
+    inconclusive: fixtures/apt/unknown-origin.json
+lifecycle: {status: active}

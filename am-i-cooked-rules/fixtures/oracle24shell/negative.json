@@ -1,0 +1,14 @@
+{
+  "fixture_id": "oracle24shell-negative-001",
+  "description": "Vendor-aware metadata identifies a patched Oracle installation.",
+  "evidence": {
+    "oracle.database.version": "19.33",
+    "oracle.database.patch_status": "patched",
+    "oracle.cve.2026_127507.affected": false
+  },
+  "expected": {
+    "result": "PASS",
+    "confidence": "C3",
+    "priority": "informational"
+  }
+}

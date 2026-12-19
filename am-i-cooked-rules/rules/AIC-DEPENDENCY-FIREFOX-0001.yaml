@@ -1,0 +1,49 @@
+schema_version: '0.1.0'
+id: AIC-DEPENDENCY-FIREFOX-0001
+revision: 1
+metadata:
+  name: Mozilla Firefox Release security update missing
+  description: Compare the installed Linux vendor package against the release fixing CVE-2026-151049.
+  category: dependency
+  authors: ['Am I Cooked? maintainers']
+  license: Apache-2.0
+  maturity: draft
+references:
+  - url: https://www.mozilla.org/en-US/security/advisories/mfsa2026-142/
+    identifiers: [CVE-2026-151049]
+applicability:
+  platforms: [linux]
+  products: [firefox]
+prerequisites: {access: local}
+execution:
+  mode: local
+  safety: read_only
+  collectors: [firefox_inventory@1.0]
+  timeout_seconds: 30
+  resource_budget: {max_bytes: 1048576, max_facts: 20}
+assertions:
+  condition: all
+  checks:
+    - id: missing_fix
+      collector: firefox_inventory@1.0
+      fact: firefox.version
+      operator: version_less_than
+      expected: '162.0.1'
+  required_checks: [missing_fix]
+evidence:
+  required_facts: [firefox.status, firefox.version]
+  missing_evidence: inconclusive
+  freshness_seconds: 300
+classification: {type: vulnerable_dependency, severity: high, severity_source: project_policy, maximum_confidence: C3}
+limitations:
+  - Covers the firefox package from the vendor APT repository. Other installation methods and release channels are outside scope.
+  - Vendor origin is inferred from trusted local APT records matching the installed version.
+remediation:
+  description: Update Mozilla Firefox Release to 162.0.1 or later from the vendor repository and restart the browser.
+  retest: Run the FIREFOX scan again.
+validation:
+  fixtures:
+    positive: fixtures/firefox/affected.json
+    negative: fixtures/firefox/fixed.json
+    inconclusive: fixtures/firefox/unknown-origin.json
+lifecycle: {status: active}

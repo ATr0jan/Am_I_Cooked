@@ -1,0 +1,13 @@
+{
+  "fixture_id": "ssh-inconclusive-001",
+  "description": "The SSH configuration evidence is incomplete.",
+  "evidence": {
+    "ssh.permitrootlogin": "yes",
+    "service.openssh.active": true
+  },
+  "expected": {
+    "result": "INCONCLUSIVE",
+    "confidence": "C0",
+    "priority": "investigation"
+  }
+}

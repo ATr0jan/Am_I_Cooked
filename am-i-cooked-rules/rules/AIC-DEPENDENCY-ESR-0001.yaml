@@ -1,0 +1,51 @@
+schema_version: '0.1.0'
+id: AIC-DEPENDENCY-ESR-0001
+revision: 2
+metadata:
+  name: Debian 13 firefox-esr security update missing
+  description: Check the installed Firefox ESR package against the fix published by its repository for CVE-2026-147139.
+  category: dependency
+  authors: ['Am I Cooked? maintainers']
+  license: Apache-2.0
+  maturity: draft
+references:
+  - url: https://security-tracker.debian.org/tracker/CVE-2026-147139
+    identifiers: [CVE-2026-147139]
+  - url: https://www.mozilla.org/en-US/security/advisories/mfsa2026-138/
+    identifiers: [CVE-2026-147139]
+applicability:
+  platforms: [linux]
+  products: [debian-13-firefox-esr]
+prerequisites: {access: local}
+execution:
+  mode: local
+  safety: read_only
+  collectors: [debian_firefox-esr_inventory@1.0]
+  timeout_seconds: 30
+  resource_budget: {max_bytes: 1048576, max_facts: 20}
+assertions:
+  condition: all
+  checks:
+    - id: missing_fix
+      collector: debian_firefox-esr_inventory@1.0
+      fact: firefox-esr.version
+      operator: version_less_than
+      expected: {debian-trixie: '153.9.0esr-1~deb13u1', mozilla-apt: '153.9'}
+  required_checks: [missing_fix]
+evidence:
+  required_facts: [host.platform, host.distribution.id, host.distribution.version, firefox-esr.version, firefox-esr.origin]
+  missing_evidence: inconclusive
+  freshness_seconds: 300
+classification: {type: vulnerable_dependency, severity: high, severity_source: project_policy, maximum_confidence: C3}
+limitations:
+  - Origin is inferred from trusted APT records matching the exact installed binary version.
+  - Mozilla package comparisons cover the ESR 153 branch packaged with a numeric build suffix.
+remediation:
+  description: Update firefox-esr from its configured repository to Debian 153.9.0esr-1~deb13u1 or later, or Mozilla ESR 153.9 or later, and restart Firefox.
+  retest: Rerun the ESR scan and check its source version and package origin.
+validation:
+  fixtures:
+    positive: fixtures/firefox-esr/affected.json
+    negative: fixtures/firefox-esr/fixed.json
+    inconclusive: fixtures/firefox-esr/unknown-origin.json
+lifecycle: {status: active}

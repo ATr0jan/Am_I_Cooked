@@ -1,0 +1,49 @@
+schema_version: '0.1.0'
+id: AIC-DEPENDENCY-CHROME-0001
+revision: 1
+metadata:
+  name: Google Chrome Stable security update missing
+  description: Compare the installed Linux vendor package against the release fixing CVE-2026-125350.
+  category: dependency
+  authors: ['Am I Cooked? maintainers']
+  license: Apache-2.0
+  maturity: draft
+references:
+  - url: https://chromereleases.googleblog.com/2026/11/stable-channel-update-for-desktop_018223192.html
+    identifiers: [CVE-2026-125350]
+applicability:
+  platforms: [linux]
+  products: [google-chrome-stable]
+prerequisites: {access: local}
+execution:
+  mode: local
+  safety: read_only
+  collectors: [chrome_inventory@1.0]
+  timeout_seconds: 30
+  resource_budget: {max_bytes: 1048576, max_facts: 20}
+assertions:
+  condition: all
+  checks:
+    - id: missing_fix
+      collector: chrome_inventory@1.0
+      fact: chrome.version
+      operator: version_less_than
+      expected: '157.0.8103.50'
+  required_checks: [missing_fix]
+evidence:
+  required_facts: [chrome.status, chrome.version]
+  missing_evidence: inconclusive
+  freshness_seconds: 300
+classification: {type: vulnerable_dependency, severity: high, severity_source: project_policy, maximum_confidence: C3}
+limitations:
+  - Covers the google-chrome-stable package from the vendor APT repository. Other installation methods and release channels are outside scope.
+  - Vendor origin is inferred from trusted local APT records matching the installed version.
+remediation:
+  description: Update Google Chrome Stable to 157.0.8103.50 or later from the vendor repository and restart the browser.
+  retest: Run the CHROME scan again.
+validation:
+  fixtures:
+    positive: fixtures/chrome/affected.json
+    negative: fixtures/chrome/fixed.json
+    inconclusive: fixtures/chrome/unknown-origin.json
+lifecycle: {status: active}

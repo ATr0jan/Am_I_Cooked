@@ -1,0 +1,12 @@
+{
+  "fixture_id": "chrome-later",
+  "evidence": {
+    "chrome.status": "vendor",
+    "chrome.version": "157.0.8103.100"
+  },
+  "expected": {
+    "result": "PASS",
+    "confidence": "C3",
+    "priority": "informational"
+  }
+}

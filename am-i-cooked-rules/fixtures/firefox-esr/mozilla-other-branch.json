@@ -1,0 +1,15 @@
+{
+  "fixture_id": "firefox-esr-mozilla-other-branch",
+  "evidence": {
+    "host.platform": "linux",
+    "host.distribution.id": "debian",
+    "host.distribution.version": "13",
+    "firefox-esr.origin": "mozilla-apt",
+    "firefox-esr.version": "140.17.0esr~build1"
+  },
+  "expected": {
+    "result": "INCONCLUSIVE",
+    "confidence": "C0",
+    "priority": "investigation"
+  }
+}

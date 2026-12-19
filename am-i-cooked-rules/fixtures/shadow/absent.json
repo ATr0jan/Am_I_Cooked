@@ -1,0 +1,15 @@
+{
+  "fixture_id": "shadow-absent",
+  "evidence": {
+    "host.platform": "linux",
+    "host.distribution.id": "debian",
+    "host.distribution.version": "13",
+    "shadow.origin": "debian-trixie",
+    "shadow.installed": false
+  },
+  "expected": {
+    "result": "NOT_APPLICABLE",
+    "confidence": "C0",
+    "priority": "informational"
+  }
+}

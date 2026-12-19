@@ -1,0 +1,15 @@
+{
+  "fixture_id": "shadow-epoch",
+  "evidence": {
+    "host.platform": "linux",
+    "host.distribution.id": "debian",
+    "host.distribution.version": "13",
+    "shadow.origin": "debian-trixie",
+    "shadow.version": "4.99-1"
+  },
+  "expected": {
+    "result": "FAIL",
+    "confidence": "C3",
+    "priority": "high"
+  }
+}

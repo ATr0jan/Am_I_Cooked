@@ -1,0 +1,14 @@
+{
+  "fixture_id": "cryptography-negative-001",
+  "description": "PyPI cryptography 49.0.0 is the documented fixed version.",
+  "evidence": {
+    "python.package.cryptography.version": "49.0.0",
+    "python.package.cryptography.source": "pypi",
+    "python.package.vendor_patch_status": "not_applicable"
+  },
+  "expected": {
+    "result": "PASS",
+    "confidence": "C3",
+    "priority": "informational"
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "fixture_id": "chrome-missing-version",
+  "evidence": {
+    "chrome.status": "vendor"
+  },
+  "expected": {
+    "result": "INCONCLUSIVE",
+    "confidence": "C0",
+    "priority": "investigation"
+  }
+}
